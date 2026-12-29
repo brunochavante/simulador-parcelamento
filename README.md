@@ -1,5 +1,9 @@
 # Simulador de Parcelamento — versão 2.4
 
+
+**Usar online:** https://brunochavante.github.io/simulador-parcelamento/  
+**Usar offline:** baixe `simulador-parcelamento-v2.4.html` e abra no navegador, sem internet.
+
 Aplicativo de Bruno Eugênio Teixeira dos Santos Chavante para apoiar atendentes na simulação prévia de parcelamento de débitos de energia elétrica.
 
 Arquivo único: `simulador-parcelamento-v2.4.html`. Sem custo, sem CDN e sem dependência externa: basta abrir o HTML no navegador, inclusive offline. Os dados digitados ficam só na memória da página e não são enviados a servidor.
