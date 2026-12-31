@@ -67,6 +67,21 @@ button,.btn{border-radius:999px}
 button.p,.btn.p,.btn{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c;border-color:transparent;font-weight:700}
 input,select,textarea{color-scheme:dark}
 select option{background:#06231a;color:#eafff3}
+
+/* Tema claro: mesmas características, versão luminosa */
+html[data-theme=light] :root{color-scheme:light;--g1:#0b5c3d;--g2:#0e9f66;--bg:#eef7f1;--tx:#0b2a1e;--mu:#4c6a5c;--bd:rgba(14,159,102,.22);--card:rgba(255,255,255,.62);--warn:rgba(255,193,7,.18);--warnTx:#6b5200;--bad:rgba(179,38,30,.1);--badTx:#7a1c14;--good:rgba(25,195,125,.16)}
+html[data-theme=light] header{color:#0b2a1e}
+html[data-theme=light] h1{color:#0b5c3d}
+html[data-theme=light] body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.22),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.35),transparent 55%),linear-gradient(160deg,#f4fbf6,#e7f4ec 55%,#dff0e6);color:#0b2a1e}
+html[data-theme=light] .card,html[data-theme=light] section,html[data-theme=light] details.card{background:rgba(255,255,255,.62);border-color:rgba(14,159,102,.22);box-shadow:0 12px 28px rgba(11,92,61,.14);color:#0b2a1e}
+html[data-theme=light] button,html[data-theme=light] .btn.sec{background:rgba(255,255,255,.65);color:#0b2a1e;border-color:rgba(14,159,102,.28)}
+html[data-theme=light] button.p,html[data-theme=light] .btn,html[data-theme=light] button[aria-pressed=true]{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#fff}
+html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.8);color:#0b2a1e;border-color:rgba(14,159,102,.28);color-scheme:light}
+html[data-theme=light] select option{background:#fff;color:#0b2a1e}
+html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{color:#0b2a1e}
+#temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme=light] #temaBtn{background:rgba(255,255,255,.85);color:#0b2a1e;border-color:rgba(14,159,102,.35)}
+@media print{#temaBtn{display:none!important}}
 </style></head><body>
 <header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Simulador de Parcelamento</div><div class="hs">Apoio à simulação de parcelamento de débitos</div></div></div></header>
 <div class="priv">PRIVACIDADE: FUNCIONA OFFLINE. OS DADOS SÃO PROCESSADOS SOMENTE NESTE DISPOSITIVO E NÃO SÃO ENVIADOS PELA INTERNET.</div>
@@ -282,4 +297,19 @@ btn.addEventListener('click',()=>toggle(about.classList.contains('hidden')));
 $('fechar').addEventListener('click',()=>toggle(false));
 updateRules();updateInvoice();recalcular();
 })();
-</script></body></html>
+/* Tema claro/escuro: escolha da pessoa, salva neste aparelho. Padrão: escuro. */
+(function(){
+  var salvo=null; try{ salvo=localStorage.getItem('tema-visual'); }catch(e){}
+  if(salvo==='light'||salvo==='dark') document.documentElement.dataset.theme=salvo;
+  var b=document.createElement('button'); b.id='temaBtn'; b.type='button';
+  function rotulo(){ b.textContent=document.documentElement.dataset.theme==='light'?'Tema escuro':'Tema claro'; }
+  b.onclick=function(){
+    var novo=document.documentElement.dataset.theme==='light'?'dark':'light';
+    document.documentElement.dataset.theme=novo;
+    try{ localStorage.setItem('tema-visual',novo); }catch(e){}
+    rotulo();
+  };
+  rotulo(); document.body.append(b);
+})();
+</script>
+</body></html>
