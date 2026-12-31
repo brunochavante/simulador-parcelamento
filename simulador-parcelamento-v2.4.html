@@ -111,6 +111,17 @@ nav button,aside button{transition:background .3s,color .3s,transform .18s}
 button.segurar{position:relative;overflow:hidden}
 button.segurar::before{content:"";position:absolute;inset:0;background:rgba(201,111,90,.45);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
 button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s linear}
+
+/* Sombra suave profissional + tabela sem quebrar palavra por letra */
+*{box-shadow:none!important}
+main section,.card,.k,form.lg,dialog{box-shadow:0 6px 18px rgba(4,40,26,.08)!important}
+#temaBtn{box-shadow:0 4px 14px rgba(4,40,26,.12)!important}
+th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+td a{overflow-wrap:anywhere;word-break:break-word}
+table{min-width:640px}
+.rolagem,main section{overflow-x:auto}
+button{white-space:nowrap}
+.linhaC button{flex:none}
 </style></head><body>
 <header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Simulador de Parcelamento</div><div class="hs">Apoio à simulação de parcelamento de débitos</div></div></div></header>
 <div class="priv">PRIVACIDADE: FUNCIONA OFFLINE. OS DADOS SÃO PROCESSADOS SOMENTE NESTE DISPOSITIVO E NÃO SÃO ENVIADOS PELA INTERNET.</div>
