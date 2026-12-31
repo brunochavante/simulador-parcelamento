@@ -183,6 +183,44 @@ function resumo(res){
 return{rules,round,money,parseMoney,pmt,schedule,simulate,resumo};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=SimuladorCore;
+
+
+/* Velocidade percebida: resposta imediata, esqueleto, validação na hora, entrada flexível */
+(function(){
+  document.addEventListener('submit',e=>{
+    const b=e.target.querySelector('button[type=submit],button:not([type])');
+    if(!b||b.getAttribute('aria-busy')==='true')return;
+    const texto=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Salvando…';
+    setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=texto;},8000);
+  },true);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(/exportar|gerar|baixar/i.test(b.textContent)&&b.getAttribute('aria-busy')!=='true'){
+      const original=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Preparando dados…';
+      setTimeout(()=>{b.textContent='Gerando arquivo…';},600);
+      setTimeout(()=>{b.textContent='Gerando arquivo… (pode levar alguns segundos)';},10000);
+      setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=original;},3500);
+    }
+  },true);
+  function erro(input,msg){
+    let e=input.parentElement&&input.parentElement.querySelector('.erro-campo');
+    if(msg){ if(!e){e=document.createElement('span');e.className='erro-campo';e.setAttribute('role','alert');input.after(e);} e.textContent=msg; input.setAttribute('aria-invalid','true'); }
+    else { if(e)e.remove(); input.removeAttribute('aria-invalid'); }
+  }
+  document.addEventListener('focusout',e=>{
+    const i=e.target; if(!i.name&&!i.id)return;
+    const v=(i.value||'').trim();
+    if(i.type==='number'&&v&&isNaN(Number(v.replace(',','.')))) erro(i,'Número inválido. Exemplo: 1234,56.');
+    else if(i.required&&!v&&i.type!=='checkbox'&&i.type!=='radio') erro(i,'Campo obrigatório.');
+    else erro(i,'');
+    if(v&&/valor|fatura|preco|preço/i.test(i.name||i.id||'')){
+      const n=Number(v.replace(/\./g,'').replace(',','.'));
+      if(!isNaN(n)&&n>0)i.value=n.toFixed(2).replace('.',',');
+    }
+  });
+})();
+
+
 </script>
 <script>
 (()=>{'use strict';
@@ -323,40 +361,4 @@ updateRules();updateInvoice();recalcular();
 })();
 </script>
 
-<script>
-/* Velocidade percebida: resposta imediata, esqueleto, validação na hora, entrada flexível */
-(function(){
-  document.addEventListener('submit',e=>{
-    const b=e.target.querySelector('button[type=submit],button:not([type])');
-    if(!b||b.getAttribute('aria-busy')==='true')return;
-    const texto=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Salvando…';
-    setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=texto;},8000);
-  },true);
-  document.addEventListener('click',e=>{
-    const b=e.target.closest('button'); if(!b)return;
-    if(/exportar|gerar|baixar/i.test(b.textContent)&&b.getAttribute('aria-busy')!=='true'){
-      const original=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Preparando dados…';
-      setTimeout(()=>{b.textContent='Gerando arquivo…';},600);
-      setTimeout(()=>{b.textContent='Gerando arquivo… (pode levar alguns segundos)';},10000);
-      setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=original;},3500);
-    }
-  },true);
-  function erro(input,msg){
-    let e=input.parentElement&&input.parentElement.querySelector('.erro-campo');
-    if(msg){ if(!e){e=document.createElement('span');e.className='erro-campo';e.setAttribute('role','alert');input.after(e);} e.textContent=msg; input.setAttribute('aria-invalid','true'); }
-    else { if(e)e.remove(); input.removeAttribute('aria-invalid'); }
-  }
-  document.addEventListener('focusout',e=>{
-    const i=e.target; if(!i.name&&!i.id)return;
-    const v=(i.value||'').trim();
-    if(i.type==='number'&&v&&isNaN(Number(v.replace(',','.')))) erro(i,'Número inválido. Exemplo: 1234,56.');
-    else if(i.required&&!v&&i.type!=='checkbox'&&i.type!=='radio') erro(i,'Campo obrigatório.');
-    else erro(i,'');
-    if(v&&/valor|fatura|preco|preço/i.test(i.name||i.id||'')){
-      const n=Number(v.replace(/\./g,'').replace(',','.'));
-      if(!isNaN(n)&&n>0)i.value=n.toFixed(2).replace('.',',');
-    }
-  });
-})();
-</script>
 </body></html>
