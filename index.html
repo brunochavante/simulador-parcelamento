@@ -105,6 +105,12 @@ button:active{transform:scale(.97)}
 @keyframes cresce{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes brilho{from{background-position:100% 0}to{background-position:-50% 0}}
 nav button,aside button{transition:background .3s,color .3s,transform .18s}
+
+/* Botão ímã (só computador) e segurar pra confirmar exclusão */
+@media(hover:hover) and (pointer:fine){button.ima{transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}}
+button.segurar{position:relative;overflow:hidden}
+button.segurar::before{content:"";position:absolute;inset:0;background:rgba(201,111,90,.45);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s linear}
 </style></head><body>
 <header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Simulador de Parcelamento</div><div class="hs">Apoio à simulação de parcelamento de débitos</div></div></div></header>
 <div class="priv">PRIVACIDADE: FUNCIONA OFFLINE. OS DADOS SÃO PROCESSADOS SOMENTE NESTE DISPOSITIVO E NÃO SÃO ENVIADOS PELA INTERNET.</div>
@@ -233,6 +239,35 @@ if(typeof module!=='undefined'&&module.exports)module.exports=SimuladorCore;
   });
 })();
 
+
+
+/* Ímã no computador + segurar pra confirmar (31/12/2026) */
+(function(){
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('button.p,.btn').forEach(b=>{
+      b.classList.add('ima');
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+        b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`;});
+      b.addEventListener('pointerleave',()=>b.style.transform='');
+    });
+  }
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    b.classList.add('segurar','segurando'); b.dataset.segurando='1';
+    b._t=setTimeout(()=>{b.dataset.confirmado='1';b.classList.remove('segurando');b.click();},1250);
+  },true);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{
+    const b=e.target.closest&&e.target.closest('button'); if(!b||!b.dataset.segurando)return;
+    clearTimeout(b._t); b.classList.remove('segurando'); delete b.dataset.segurando;
+  },true));
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||!/excluir|apagar/i.test(b.textContent))return;
+    if(b.dataset.confirmado){delete b.dataset.confirmado;return;}
+    e.preventDefault(); e.stopImmediatePropagation();
+    if(typeof avisar==='function')avisar('Segure o botão para confirmar a exclusão.');
+    else if(typeof msg==='function')msg('Segure o botão para confirmar a exclusão.',true);
+  },true);
+})();
 
 </script>
 <script>
