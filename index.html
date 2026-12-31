@@ -242,7 +242,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=SimuladorCore;
 
 
 /* Ímã no computador + segurar pra confirmar (31/12/2026) */
-(function(){
+if(typeof document!=='undefined')(function(){
   if(typeof matchMedia==='function'&&matchMedia('(hover:hover) and (pointer:fine)').matches){
     document.querySelectorAll('button.p,.btn').forEach(b=>{
       b.classList.add('ima');
