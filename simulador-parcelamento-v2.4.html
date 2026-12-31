@@ -82,6 +82,16 @@ html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{co
 #temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme=light] #temaBtn{background:rgba(255,255,255,.85);color:#0b2a1e;border-color:rgba(14,159,102,.35)}
 @media print{#temaBtn{display:none!important}}
+
+/* Velocidade percebida (31/12/2026) */
+button[aria-busy=true]{opacity:.65;pointer-events:none}
+.erro-campo{display:block;font-size:13px;margin:4px 0 10px;color:#ff9d94}
+html[data-theme=light] .erro-campo{color:#b3261e}
+input[aria-invalid=true]{border-color:#e5534b!important}
+.esqueleto{border:1px solid rgba(127,180,155,.35);border-radius:18px;padding:18px;margin:14px}
+.esqueleto i{display:block;height:16px;border-radius:8px;background:rgba(127,180,155,.25);margin-bottom:12px}
+@media(prefers-reduced-motion:no-preference){.esqueleto i{animation:pulsar 1.2s ease-in-out infinite alternate}}
+@keyframes pulsar{from{opacity:.45}to{opacity:1}}
 </style></head><body>
 <header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Simulador de Parcelamento</div><div class="hs">Apoio à simulação de parcelamento de débitos</div></div></div></header>
 <div class="priv">PRIVACIDADE: FUNCIONA OFFLINE. OS DADOS SÃO PROCESSADOS SOMENTE NESTE DISPOSITIVO E NÃO SÃO ENVIADOS PELA INTERNET.</div>
@@ -310,6 +320,43 @@ updateRules();updateInvoice();recalcular();
     rotulo();
   };
   rotulo(); document.body.append(b);
+})();
+</script>
+
+<script>
+/* Velocidade percebida: resposta imediata, esqueleto, validação na hora, entrada flexível */
+(function(){
+  document.addEventListener('submit',e=>{
+    const b=e.target.querySelector('button[type=submit],button:not([type])');
+    if(!b||b.getAttribute('aria-busy')==='true')return;
+    const texto=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Salvando…';
+    setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=texto;},8000);
+  },true);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    if(/exportar|gerar|baixar/i.test(b.textContent)&&b.getAttribute('aria-busy')!=='true'){
+      const original=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Preparando dados…';
+      setTimeout(()=>{b.textContent='Gerando arquivo…';},600);
+      setTimeout(()=>{b.textContent='Gerando arquivo… (pode levar alguns segundos)';},10000);
+      setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=original;},3500);
+    }
+  },true);
+  function erro(input,msg){
+    let e=input.parentElement&&input.parentElement.querySelector('.erro-campo');
+    if(msg){ if(!e){e=document.createElement('span');e.className='erro-campo';e.setAttribute('role','alert');input.after(e);} e.textContent=msg; input.setAttribute('aria-invalid','true'); }
+    else { if(e)e.remove(); input.removeAttribute('aria-invalid'); }
+  }
+  document.addEventListener('focusout',e=>{
+    const i=e.target; if(!i.name&&!i.id)return;
+    const v=(i.value||'').trim();
+    if(i.type==='number'&&v&&isNaN(Number(v.replace(',','.')))) erro(i,'Número inválido. Exemplo: 1234,56.');
+    else if(i.required&&!v&&i.type!=='checkbox'&&i.type!=='radio') erro(i,'Campo obrigatório.');
+    else erro(i,'');
+    if(v&&/valor|fatura|preco|preço/i.test(i.name||i.id||'')){
+      const n=Number(v.replace(/\./g,'').replace(',','.'));
+      if(!isNaN(n)&&n>0)i.value=n.toFixed(2).replace('.',',');
+    }
+  });
 })();
 </script>
 </body></html>
