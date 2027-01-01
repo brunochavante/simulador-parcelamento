@@ -120,7 +120,7 @@ th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 td a{overflow-wrap:anywhere;word-break:break-word}
 table{min-width:640px}
 .rolagem,main section{overflow-x:auto}
-button{white-space:nowrap}
+button{white-space:normal;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}button{min-width:0}
 .linhaC button{flex:none}
 
 /* Chave seletora de tema sol/lua (aprovado por Bruno, 31/12/2026) */
@@ -150,7 +150,7 @@ html[data-theme=light] #temaBtn .bolinha{left:3px}
 </style></head><body>
 <header><div class="ht"><svg class="lg" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M11 5h13l7 7v23H11z" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 5v7h7" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 20.5l5 4 5-4M15 31.5l5-4 5 4" stroke="#00a443" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="hn">Simulador de Parcelamento</div><div class="hs">Apoio à simulação de parcelamento de débitos</div></div></div></header>
 <div class="priv">PRIVACIDADE: FUNCIONA OFFLINE. OS DADOS SÃO PROCESSADOS SOMENTE NESTE DISPOSITIVO E NÃO SÃO ENVIADOS PELA INTERNET.</div>
-<main><h1>Simule antes de negociar</h1><p class="sub">Mude as condições quantas vezes precisar: o resultado recalcula na hora, sem reiniciar o processo. Guarde cenários para comparar lado a lado.</p>
+<main><h1>Simule antes de negociar</h1><p class="sub">Mude as condições quantas vezes precisar. O resultado recalcula na hora. Guarde cenários para comparar lado a lado.</p>
 <section class="card" id="formCard"><h2 class="section-title">1. Condições da negociação</h2><div class="grid">
 <div class="field"><label for="perfil">Categorias de Parcelamento</label><select id="perfil"><option value="BN">BN – Grupo B Não Residencial (comercial)</option><option value="BR" selected>BR – Grupo B Residencial</option><option value="IR">IR – Fatura Irregularidade</option><option value="RX">RX – Grupo B – Baixa Renda</option><option value="KIT">Kit padrão de entrada</option></select><span class="doc-tag" id="docInfo">Tipo de documento: PB</span><span class="hint" id="perfilHint">Entrada automática de 20%.</span></div>
 <div class="field"><label for="tipo">Tipo de débito</label><select id="tipo"><option value="comum">Faturas vencidas</option><option value="fraude">Irregularidade (TOI)</option><option value="mesma">Faturas com a mesma data de vencimento</option></select><span class="hint" id="tipoHint">Selecione o tipo de débito para aplicar as regras correspondentes.</span></div>
@@ -171,7 +171,7 @@ html[data-theme=light] #temaBtn .bolinha{left:3px}
 <div id="copiado" class="notice success hidden" role="status"></div>
 <p class="footnote">Estimativa para apoio ao atendimento. Confirme os valores e as condições no sistema oficial antes de concluir a negociação.</p></section>
 <section class="card" id="cenariosCard"><h2 class="section-title">3. Cenários guardados para comparar</h2>
-<p class="empty" id="cenariosVazio">Nenhum cenário guardado ainda. Faça uma simulação e toque em “Guardar como cenário” para comparar condições lado a lado, sem reiniciar.</p>
+<p class="empty" id="cenariosVazio">Nenhum cenário guardado ainda. Informe o valor das faturas, confira o resultado e toque em “Guardar como cenário” para comparar condições lado a lado. <button type="button" onclick="document.getElementById('divida').focus()">Informar o valor</button></p>
 <div class="table-wrap hidden" id="cenariosWrap"><table id="cenariosTabela"><thead><tr><th>Cenário</th><th>Faturas</th><th>Valor</th><th>Entrada</th><th>Parcelas</th><th>Parcela</th><th>Juros financ.</th><th>Total</th><th>Ações</th></tr></thead><tbody id="cenariosCorpo"></tbody></table></div>
 <p class="footnote">Os cenários ficam só nesta tela, enquanto ela estiver aberta — nada é salvo no aparelho nem enviado a servidor.</p></section>
 <footer class="ft"><p class="fv">Simulador de Parcelamento · Versão 2.4</p><button id="sobre" class="hb" type="button" aria-expanded="false" aria-controls="autor">ⓘ &nbsp;Sobre</button>
@@ -253,7 +253,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=SimuladorCore;
     if(/exportar|gerar|baixar/i.test(b.textContent)&&b.getAttribute('aria-busy')!=='true'){
       const original=b.textContent; b.setAttribute('aria-busy','true'); b.disabled=true; b.textContent='Preparando dados…';
       setTimeout(()=>{b.textContent='Gerando arquivo…';},600);
-      setTimeout(()=>{b.textContent='Gerando arquivo… (pode levar alguns segundos)';},10000);
+      setTimeout(()=>{b.textContent='Gerando arquivo…';},10000);
       setTimeout(()=>{b.removeAttribute('aria-busy');b.disabled=false;b.textContent=original;},3500);
     }
   },true);
@@ -359,7 +359,7 @@ function recalcular(){
  if(!divida.value.trim()||debt<=0){atual=null;$('resultado').classList.add('hidden');$('alerta').classList.add('hidden');return}
  const res=simulate({perfil:perfil.value,tipo:tipo.value,faturas:faturas.value,divida:debt,parcelas:parcelas.value,negociacao:negociacao.checked});
  limparInvalidos();updateInvoice();
- if(res.erro){atual=null;$('resultado').classList.add('hidden');$('alerta').textContent=res.erro;$('alerta').classList.remove('hidden');
+ if(res.erro){atual=null;$('resultado').classList.add('hidden');$('alerta').textContent=res.erro;$('alerta').classList.remove('hidden');const campo=/fatura/i.test(res.erro)?$('faturas'):/parcela/i.test(res.erro)?$('parcelas'):/valor|d[íi]vida/i.test(res.erro)?$('divida'):null;['faturas','divida','parcelas'].forEach(id=>$(id).removeAttribute('aria-invalid'));if(campo)campo.setAttribute('aria-invalid','true');
   if(res.campo&&$(res.campo))$(res.campo).setAttribute('aria-invalid','true');
   if(res.avisoFaturas)$('avisoFaturas').classList.remove('hidden');
   return}
