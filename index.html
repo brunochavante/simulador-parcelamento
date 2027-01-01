@@ -62,7 +62,7 @@ td .btn{margin-left:6px}
 :root{color-scheme:dark;--g1:#8ff5c8;--g2:#19c37d;--bg:#04120c;--tx:#eafff3;--mu:#9db8aa;--bd:rgba(143,245,200,.16);--card:rgba(255,255,255,.045);--warn:rgba(255,193,7,.12);--warnTx:#ffe9a8;--bad:rgba(179,38,30,.18);--badTx:#ffc0b8;--good:rgba(25,195,125,.18)}
 body{background:radial-gradient(900px 500px at 75% -10%,rgba(25,195,125,.28),transparent 60%),radial-gradient(700px 420px at 0% 0%,rgba(143,245,200,.12),transparent 55%),linear-gradient(160deg,#06231a,#04120c 55%,#030d09);min-height:100vh}
 header{background:rgba(4,18,12,.55);border-bottom:1px solid rgba(143,245,200,.16)}
-.card,details.card{background:rgba(255,255,255,.045);border:1px solid rgba(143,245,200,.16);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.card,details.card{background:rgba(255,255,255,.045);border:1px solid rgba(143,245,200,.16);border-radius:18px;box-shadow:0 2px 4px rgba(0,0,0,.18),0 12px 28px rgba(2,24,15,.32),0 28px 56px rgba(2,24,15,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 button,.btn{border-radius:999px}
 button.p,.btn.p,.btn{background:linear-gradient(135deg,#19c37d,#0e9f66);color:#04120c;border-color:transparent;font-weight:700}
 input,select,textarea{color-scheme:dark}
@@ -79,7 +79,7 @@ html[data-theme=light] button.p,html[data-theme=light] .btn,html[data-theme=ligh
 html[data-theme=light] input,html[data-theme=light] select,html[data-theme=light] textarea{background:rgba(255,255,255,.8);color:#0b2a1e;border-color:rgba(14,159,102,.28);color-scheme:light}
 html[data-theme=light] select option{background:#fff;color:#0b2a1e}
 html[data-theme=light] h1,html[data-theme=light] h2,html[data-theme=light] h3{color:#0b2a1e}
-#temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 10px 26px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#temaBtn{position:fixed;left:14px;bottom:14px;z-index:120;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;background:rgba(7,35,26,.88);color:#eafff3;border:1px solid rgba(143,245,200,.35);box-shadow:0 2px 4px rgba(0,0,0,.16),0 10px 26px rgba(2,24,15,.30),0 24px 48px rgba(2,24,15,.20);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme=light] #temaBtn{background:rgba(255,255,255,.85);color:#0b2a1e;border-color:rgba(14,159,102,.35)}
 @media print{#temaBtn{display:none!important}}
 
@@ -114,8 +114,8 @@ button.segurar.segurando::before{transform:scaleX(1);transition:transform 1.2s l
 
 /* Sombra suave profissional + tabela sem quebrar palavra por letra */
 *{box-shadow:none!important}
-main section,.card,.k,form.lg,dialog{box-shadow:0 6px 18px rgba(4,40,26,.08)!important}
-#temaBtn{box-shadow:0 4px 14px rgba(4,40,26,.12)!important}
+main section,.card,.k,form.lg,dialog{box-shadow:0 1px 2px rgba(4,40,26,.05),0 6px 18px rgba(4,40,26,.08),0 18px 36px rgba(4,40,26,.06)!important}
+#temaBtn{box-shadow:0 1px 2px rgba(4,40,26,.06),0 4px 14px rgba(4,40,26,.12),0 14px 28px rgba(4,40,26,.08)!important}
 th,td{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 td a{overflow-wrap:anywhere;word-break:break-word}
 table{min-width:640px}
